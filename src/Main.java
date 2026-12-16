@@ -2,12 +2,12 @@ public class Main {
     public static void main(String[] args) {
         PetriDish dish = new PetriDish("Nurali's Petri Lab", 20);
         dish.add(new Microbe("Nurali", "Bacillus", 100, 2.0));
-        dish.add(new Microbe("Bob", "E. coli", 90, 1.0));
-        dish.add(new Microbe("Ada", "E. coli", 84, 1.5));
-        dish.add(new Microbe("Lin", "Yeast", 70, 2.0));
-        dish.add(new Microbe("Max", "Yeast", 65, 1.2));
-        dish.add(new Microbe("Big", "Bacillus", 50, 10.0));
-        dish.add(new Microbe("Invalid", "E. coli", 500, -3));
+        dish.add(new Microbe("Ars", "E. coli", 90, 1.0));
+        dish.add(new Microbe("Nurs", "E. coli", 84, 1.5));
+        dish.add(new Microbe("Lina", "Yeast", 70, 2.0));
+        dish.add(new Microbe("Alih", "Yeast", 65, 1.2));
+        dish.add(new Microbe("Adil", "Bacillus", 50, 10.0));
+        dish.add(new Microbe("Ers", "E. coli", 500, -3));
 
         for (int tick = 1; tick <= 8; tick++) {
             if (tick == 1 || tick == 4) dish.feedAll(18);
