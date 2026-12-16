@@ -31,11 +31,11 @@ Screenshots of the program output and test results are included below.
 
 ## 4. Design questions and bug fixed
 
-Species, energy and generation do not have setters because they change only by the program rules. `tick()` saves the old count so new microbes don't act in the same tick. I fixed a test that checked energy from the wrong microbe.
+Species has no setter because it stays fixed after a microbe is created. Energy changes only through eating, metabolism, and division, which keeps its limits enforced; generation is assigned by `divide()` to preserve parentage. `tick()` saves the original count because only microbes present at the start of that tick should be processed. A daughter would not divide immediately, but it would lose energy to metabolism if it were processed in the same tick. I fixed a test that fed one microbe but checked another one's energy; it now checks the same object.
 
 ## 5. AI use
 
-I used AI as a tutor to help me understand the assignment and fix errors in my code. The AI helped explain problems and suggest corrections. I reviewed the changes and used them to complete the project.
+OpenAI Codex was used as a tutor to explain the assignment and help find and fix errors. It also helped draft and review `Microbe`, `PetriDish`, `Main`, `PetriTests`, and the class diagram. I reviewed the suggestions and am preparing to explain and modify the code myself.
 
 ## Project layout
 
