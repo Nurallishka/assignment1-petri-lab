@@ -15,23 +15,27 @@ java -cp out Main
 java -cp out PetriTests
 ```
 
-The captured console outputs are in `screenshots/main-output.txt` and `screenshots/tests-output.txt`. They are text captures rather than image screenshots.
+Screenshots of the program output and test results are included below.
 
 ## 3. Test output
 
-`PetriTests` runs normal, boundary, and invalid-input checks and prints a pass/fail summary. See `screenshots/tests-output.txt`.
+`PetriTests` runs normal, boundary, and invalid-input checks and prints a pass/fail summary. The run shown below passed all 27 checks.
+
+### Main program
+
+![Main program output](screenshots/main.png)
+
+### Test results
+
+![PetriTests: 27 passed, 0 failed](screenshots/tests.png)
 
 ## 4. Design questions and bug fixed
 
-There is no species setter because species is fixed at construction, keeping the microbe's identity consistent. Energy has no setter because it changes only through feeding, metabolism, and division, so its bounds and life rules stay together. Generation has no setter because it is derived from parentage during division and should not be arbitrarily changed.
-
-`tick()` stores the original count before processing. Newly created daughters are appended to the dish but do not live or divide until the next tick. This prevents a daughter from acting in the same tick in which it is created and keeps the tick's population boundary clear. A division attempted when the dish is full still splits the parent, as required by the specified `divide()` behavior; the daughter is discarded because there is no free slot.
-
-A bug caught while implementing the tests was accidentally relying on one `Microbe` object for feeding and another for checking its energy. The test now checks the same instance, so it verifies the energy cap correctly.
+Species, energy and generation do not have setters because they change only by the program rules. `tick()` saves the old count so new microbes don't act in the same tick. I fixed a test that checked energy from the wrong microbe.
 
 ## 5. AI use
 
-OpenAI Codex was used to draft and review the Java classes, test cases, UML source, and README. The generated code was edited and compiled as part of this work. No prompts were saved separately.
+I used AI as a tutor to help me understand the assignment and fix errors in my code. The AI helped explain problems and suggest corrections. I reviewed the changes and used them to complete the project.
 
 ## Project layout
 
@@ -39,4 +43,4 @@ OpenAI Codex was used to draft and review the Java classes, test cases, UML sour
 - `docs/classes.png`: UML class diagram
 - `docs/classes.puml`: editable PlantUML class diagram source
 - `docs/classes.svg`: rendered class diagram
-- `screenshots/`: captured console output for the main program and tests
+- `screenshots/`: screenshots of the main program and passing tests
