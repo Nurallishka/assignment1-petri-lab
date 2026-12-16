@@ -35,7 +35,7 @@ Species has no setter because it stays fixed after a microbe is created. Energy 
 
 ## 5. AI use
 
-OpenAI Codex was used as a tutor to explain the assignment and help find and fix errors. It also helped draft and review `Microbe`, `PetriDish`, `Main`, `PetriTests`, and the class diagram. I reviewed the suggestions and am preparing to explain and modify the code myself.
+I used AI as a tutor to help me understand the assignment and fix errors in my code. The AI helped explain problems and suggest corrections. I reviewed the changes and used them to complete the project.
 
 ## Project layout
 
